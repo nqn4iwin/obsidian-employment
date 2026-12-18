@@ -1,0 +1,18 @@
+﻿<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>진행 공고 · Yebin Notes</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="postings">
+<div class="layout">
+<aside class="sidebar" aria-label="메뉴"><a class="site-title" href="postings.html">Yebin Notes</a><nav><a href="postings.html" aria-current="page">진행 공고</a><a href="index.html">주간 리포트</a></nav><button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="다크 모드">◐</button></aside>
+<main>
+<header><h1>진행 공고</h1><p class="meta">서울 <span>·</span> 신입·경력무관·1년 <span>·</span> 2026.10.18</p></header>
+<div class="controls"><input type="search" id="searchInput" placeholder="회사·직무 검색" aria-label="회사 또는 직무 검색"><select id="keywordFilter" aria-label="검색 키워드"><option value="all">전체 키워드</option><option>FDE</option><option>LLMOps</option><option>ML 엔지니어</option><option>모델학습</option></select></div>
+<div class="list-heading"><span id="resultCount">18개</span><span>마감순</span></div>
+<div id="jobs" class="jobs" aria-live="polite"></div>
+<footer>목업 · 지원 전 원문 확인</footer>
+</main>
+<aside class="toc"><p>이번 주</p><a href="index.html">주간 리포트 →</a></aside>
+</div>
+<dialog id="detailDialog" aria-labelledby="dialogTitle"><div class="dialog-head"><span id="dialogLabel">공고</span><button id="closeDialog" aria-label="닫기">×</button></div><div class="dialog-body" id="dialogBody"></div></dialog>
+<script src="jobs.js"></script><script src="app.js"></script>
+</body></html>
