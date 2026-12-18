@@ -3,7 +3,7 @@ import { QuartzComponent, QuartzComponentConstructor } from "./types"
 import { pathToRoot } from "../util/path"
 const EmploymentNav: QuartzComponent = ({ fileData }) => {
   const root = pathToRoot(fileData.slug!)
-  const tabs = [["index", "금주의 채용공고"], ["careers-active", "진행 공고"], ["careers-closed", "마감공고(한달동안)"], ["company-research", "기업 리서치"]]
+  const tabs = [["index", "금주의 채용공고"], ["careers-active", "진행 공고"], ["careers-closed", "마감공고(7일간)"], ["company-research", "기업 리서치"]]
   return <nav class="employment-nav" aria-label="채용 메뉴">{tabs.map(([slug, label]) => <a class={fileData.slug === slug ? "active" : ""} href={`${root}/${slug === "index" ? "" : slug}`}>{label}</a>)}</nav>
 }
 EmploymentNav.afterDOMLoaded = pinsScript
