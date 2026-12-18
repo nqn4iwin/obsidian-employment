@@ -21,12 +21,32 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
+      - name: Restore analysis data
+        uses: actions/cache@v4
+        with:
+          path: private/semantic
+          key: semantic-v1-${{ runner.os }}-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            semantic-v1-${{ runner.os }}-${{ github.ref_name }}-
+
       - name: Run crawler
         env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
           EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
         run: uv run crawl
+
+      - name: Save analysis result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semantic-analysis
+          path: |
+            private/semantic/result.json
+            private/semantic/documents/*.json
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Commit new postings
         run: |

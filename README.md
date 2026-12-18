@@ -49,6 +49,7 @@ uv sync
 | `uv run crawl` | 사람인 크롤러 실행 |
 | `uv run convert` | LLM 요약 변환 |
 | `uv run index` | 만료 공고 이동 + index.md 생성 |
+| `uv run analyze` | 보관된 원문의 주요업무 분석 재실행 |
 
 추가 인자는 명령 뒤에 바로 넘깁니다. 예: `uv run crawl --link <URL> --image`
 
@@ -63,6 +64,11 @@ uv run crawl
 ```
 
 `config.yaml`에 설정된 키워드로 사람인을 검색하여 `content/수집 공고/`에 MD 파일로 저장합니다.
+
+수집이 끝나면 원문의 주요업무를 CPU SBERT로 자동 분석합니다. URL 한 건 수집에도 동일하게 적용됩니다.
+원문·문장 임베딩·분석 결과는 사이트에 게시되지 않는 `private/semantic/`에 보관합니다.
+같은 문장은 임베딩을 재사용하고, 분석이 실패해도 수집한 공고는 유지합니다.
+재시도는 `uv run analyze`로 실행합니다. [분석 구조와 결과 경로](docs/semantic-analysis.md)
 
 특정 공고를 URL로 직접 수집할 수도 있습니다.
 
@@ -86,7 +92,7 @@ uv run crawl --link https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=12345678
 uv run convert
 ```
 
-`수집 공고/`에 남은 파일 전체를 Solar Pro API로 요약하여 `진행 공고/`로 이동시킵니다. 원문은 제거되고 요약본만 저장됩니다.
+`수집 공고/`에 남은 파일 전체를 Solar Pro API로 요약하여 `진행 공고/`로 이동시킵니다. 게시 파일에는 요약본만 남으며, 수집 시 별도로 보존한 분석용 원문은 유지됩니다.
 
 ### 4. 인덱스 재생성
 

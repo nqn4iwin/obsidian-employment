@@ -449,13 +449,14 @@ class SaraminCrawler(BaseCrawler):
 
         print(f"\n📝 {saved_count}개 MD 파일 생성 완료 → {output_dir}")
 
+        self.finish_collection()
         if saved_count > 0:
             self.save_daily_summary(unique_jobs, output_dir)
 
         return unique_jobs
 
 
-if __name__ == "__main__":
+def main():
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--limit', type=int, help='키워드당 최대 수집 건수 (config.yaml의 limit 덮어씀)')
@@ -479,6 +480,7 @@ if __name__ == "__main__":
             result = crawler.save_to_md(job, output_dir)
             if result:
                 print(f"✅ 저장 완료: {result}")
+            crawler.finish_collection()
         sys.exit(0)
 
     sort = config.get('sort', 'relation')
@@ -490,3 +492,7 @@ if __name__ == "__main__":
         sort=sort,
         limit=limit,
     )
+
+
+if __name__ == "__main__":
+    main()

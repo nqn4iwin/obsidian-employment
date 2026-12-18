@@ -6,13 +6,32 @@ import os
 import re
 import yaml
 from datetime import datetime
+from employment_tools.semantic import save_document, analyze_documents
 
 
 class BaseCrawler:
     def __init__(self):
+        self._semantic_pending = False
         self.headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
         }
+
+    def _preserve_analysis_source(self, job):
+        try:
+            if save_document(job):
+                self._semantic_pending = True
+        except Exception as error:
+            print(f"⚠️ 분석 원문 보존 실패: {error}")
+
+    def finish_collection(self):
+        if not self._semantic_pending:
+            return
+        try:
+            result = analyze_documents()
+            self._semantic_pending = False
+            print(f"🧩 주요업무 분석: {result['sentence_count']}개 항목, 새 임베딩 {result['new_embeddings']}개")
+        except Exception as error:
+            print(f"⚠️ 주요업무 분석 실패 (공고 저장 유지, uv run analyze로 재시도): {error}")
 
     def load_config(self, config_path='config.yaml'):
         with open(config_path, 'r', encoding='utf-8') as f:
@@ -75,6 +94,7 @@ class BaseCrawler:
         active_path = os.path.join(content_dir, '진행 공고', filename)
 
         if os.path.exists(filepath) or os.path.exists(active_path):
+            self._preserve_analysis_source(job)
             print(f"⏭️  스킵 (이미 존재): {filename}")
             return None
 
@@ -103,6 +123,7 @@ draft: true
             f.write(content)
 
         print(f"✅ 생성: {filename}")
+        self._preserve_analysis_source(job)
         return filepath
 
     def save_daily_summary(self, jobs, output_dir):
