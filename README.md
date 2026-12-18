@@ -2,6 +2,8 @@
 
 사람인 채용공고를 수집하여 Obsidian/Quartz 기반 정적 사이트로 게시하는 개인 레포지토리입니다.
 
+**사이트:** [채용공고 트래커 (Cloudflare Pages)](https://obsidian-employment.pages.dev/)
+
 ---
 
 ## 디렉토리 구성
